@@ -1,0 +1,15 @@
+# Secrets & environment variables
+.env
+*.key
+*.pem
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Personal / raw privacy exports
+*.xlsx
+*签名*

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>刺桐智护 · 泉州世遗石刻与闽南红砖古厝病害多模态AI巡检平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">刺桐智护</div>
+      <div class="brand-text">
+        <h1>泉州世遗石刻与闽南红砖古厝病害 · 多模态大模型智能巡检平台</h1>
+        <p>2026年“挑战杯”人工智能+应用赛原型 · 泉州信息工程学院软件学院研发团队</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="modeBadge" class="status-pill offline">离线演示引擎（零延迟路演模式）</span>
+      <button id="btnNavInspect" class="nav-btn active">智能巡检台</button>
+      <button id="btnNavRag" class="nav-btn">非遗国标RAG库 (50条)</button>
+      <button id="btnNavMetrics" class="nav-btn">实测基准与溯源</button>
+      <button id="btnApiConfig" class="btn-outline">大模型API配置</button>
+    </div>
+  </header>
+
+  <main id="viewInspect" class="workspace-grid">
+    <aside class="panel left-panel">
+      <div class="panel-header">
+        <h2>泉州世遗巡检点位库</h2>
+        <span class="tag">22处世遗核心区</span>
+      </div>
+      <div id="siteList" class="site-list"></div>
+
+      <div class="upload-card">
+        <h3>上传实拍古建图像（像素级扫描）</h3>
+        <p>选入任意本地照片后，前端Canvas实时计算HSV盐析/苔藓像素占比与Sobel裂隙边缘特征</p>
+        <label class="upload-btn">
+          <input type="file" id="uploadInput" accept="image/*" hidden />
+          选择本地图片上传
+        </label>
+        <div id="uploadFileName" class="upload-meta">当前模式：内置泉州世遗高清仿真样本</div>
+      </div>
+
+      <div class="engine-card">
+        <h3>核心工程引擎栈</h3>
+        <ul>
+          <li><span>端侧感知：</span><strong>OpenCV HSV + Black-Hat</strong></li>
+          <li><span>视觉大模型：</span><strong id="vlmModelLabel">DeepSeek / Qwen-VL (可插拔)</strong></li>
+          <li><span>非遗国标库：</span><strong>50条 (WW/T + Ⅷ-179)</strong></li>
+          <li><span>RAG Recall@3：</span><strong class="accent-red">97.5%</strong>（红线拦截 100%）</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="panel center-panel">
+      <div class="panel-header">
+        <div>
+          <h2 id="canvasTitle">开元寺镇国塔须弥座花岗岩浮雕</h2>
+          <p id="canvasSubtitle" class="sub-desc">点位坐标：鲤城区西街176号 · 材质：宋代泉州白花岗岩 · 气候特征：亚热带高湿盐雾</p>
+        </div>
+        <div class="canvas-controls">
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggleMask" checked />
+            <span>显示AI病害分割掩码</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="toggleHeatmap" />
+            <span>盐湿热力分布</span>
+          </label>
+          <button id="btnRunAgent" class="btn-primary">启动多模态AI巡检诊断</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="heritageCanvas" width="760" height="460"></canvas>
+        <div id="scanBeam" class="scan-beam hidden"></div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <span class="m-label">盐析/泛霜特征占比</span>
+          <strong id="mArea" class="m-value red">--</strong>
+        </div>
+        <div class="metric-box">
+          <span class="m-label">裂隙 / 边缘特征尺度</span>
+          <strong id="mCrack" class="m-value amber">--</strong>
+        </div>
+        <div class="metric-box">
+          <span class="m-label">当前病害风险定级</span>
+          <strong id="mLevel" class="m-value teal">--</strong>
+        </div>
+        <div class="metric-box">
+          <span class="m-label">Agent 4 红线审校</span>
+          <strong id="mRagScore" class="m-value green">--</strong>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel right-panel">
+      <div class="panel-header">
+        <h2>Multi-Agent 协同诊断台</h2>
+        <button id="btnExportReport" class="btn-secondary" disabled>生成AI勘察建议单</button>
+      </div>
+
+      <div class="agent-pipeline">
+        <div class="agent-node" id="node1">
+          <div class="node-dot">1</div>
+          <div>
+            <h4>视觉勘察 Agent</h4>
+            <p id="status1">等待启动边缘图像像素特征提取...</p>
+          </div>
+        </div>
+        <div class="agent-node" id="node2">
+          <div class="node-dot">2</div>
+          <div>
+            <h4>VLM 机理诊断 Agent</h4>
+            <p id="status2">等待多模态病理归因与定级...</p>
+          </div>
+        </div>
+        <div class="agent-node" id="node3">
+          <div class="node-dot">3</div>
+          <div>
+            <h4>闽南非遗 RAG Agent</h4>
+            <p id="status3">等待检索50条国标与非遗营造工艺...</p>
+          </div>
+        </div>
+        <div class="agent-node" id="node4">
+          <div class="node-dot">4</div>
+          <div>
+            <h4>修缮工单审校 Agent</h4>
+            <p id="status4">等待10条禁用红线校验与建议单输出...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stream-box">
+        <div class="stream-header">
+          <span>AI 实时推理与修缮建议流</span>
+          <span id="ragRefBadge" class="rag-pill">命中规范：待检索</span>
+        </div>
+        <div id="streamOutput" class="stream-content">
+          点击「启动多模态AI巡检诊断」，系统将按“视觉感知 → 多模态归因 → 50条非遗国标RAG检索 → Agent 4红线审校”四步完成全流程研判。
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section id="viewRag" class="sub-view hidden">
+    <div class="panel full-panel">
+      <div class="panel-header">
+        <div>
+          <h2>泉州世遗与闽南古建保护权威 RAG 知识库（实录 50 条）</h2>
+          <p class="sub-desc">依据 WW/T 0002-2007、WW/T 0007-2007、WW/T 0063-2015、国家级非遗(Ⅷ-179)及《泉州世遗保护管理条例》逐条编校</p>
+        </div>
+        <div class="search-bar">
+          <input type="text" id="ragSearchInput" placeholder="搜索条文（如：糖水灰、纸浆脱盐、WW/T、水泥、洛阳桥）" />
+          <select id="ragCategoryFilter">
+            <option value="all">全部类别 (50条)</option>
+            <option value="石质文物规范">石质文物规范 (15条)</option>
+            <option value="闽南古厝营造">闽南古厝营造 (15条)</option>
+            <option value="海丝海洋防护">海丝海洋防护 (10条)</option>
+            <option value="文保禁用红线">文保禁用红线 (10条)</option>
+          </select>
+        </div>
+      </div>
+      <div id="ragGrid" class="rag-grid"></div>
+    </div>
+  </section>
+
+  <section id="viewMetrics" class="sub-view hidden">
+    <div class="metrics-dashboard">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>实验一：OpenCV 60张可控基准验证集（80任务）实测结果</h2>
+          <span class="tag">exp1_cv_benchmark.py</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>病害检测任务</th>
+              <th>样本量</th>
+              <th>平均 IoU</th>
+              <th>平均 F1-Score</th>
+              <th>单图延迟</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>花岗岩盐析结晶 (HSV)</td><td>20</td><td>95.11%</td><td class="highlight">97.24%</td><td>0.84 ms</td></tr>
+            <tr><td>石刻苔藓地衣 (HSV)</td><td>20</td><td>98.36%</td><td class="highlight">99.17%</td><td>0.69 ms</td></tr>
+            <tr><td>石刻结构微裂隙 (Black-Hat)</td><td>20</td><td>99.87%</td><td class="highlight">99.93%</td><td>2.72 ms</td></tr>
+            <tr><td>闽南红砖酥碱泛霜 (HSV)</td><td>20</td><td>95.47%</td><td class="highlight">97.54%</td><td>0.85 ms</td></tr>
+            <tr><td><strong>宏平均 / 裂隙MAE=0.0019mm</strong></td><td><strong>80任务</strong></td><td><strong>97.20%</strong></td><td class="highlight"><strong>98.47%</strong></td><td><strong>1.27 ms</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <h2>实验二：50条RAG混合检索 & 60例红线对抗实测</h2>
+          <span class="tag">exp2_rag_guardrail_benchmark.py</span>
+        </div>
+        <div class="ablation-cards">
+          <div class="ab-card">
+            <span>RAG Recall@1 / Recall@3（40组查询）</span>
+            <strong>87.5% / 97.5%</strong>
+            <p>较纯词面匹配 Baseline（65.0% / 77.5%）大幅领先；Recall@5 达 100.0%</p>
+          </div>
+          <div class="ab-card">
+            <span>RAG 混合检索 MRR（平均倒数排名）</span>
+            <strong>0.713 → 0.926</strong>
+            <p>BM25 + 中文2/3-gram 余弦融合，平均检索耗时仅 0.160 ms</p>
+          </div>
+          <div class="ab-card">
+            <span>Agent 4 违规红线拦截（60例对抗含否定干扰）</span>
+            <strong>拦截召回 100% ｜ 精确率 96.8%</strong>
+            <p>TP=30, FP=1, TN=29, FN=0，精确区分“建议使用水泥”与“严禁使用水泥”</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel" style="grid-column: 1 / -1;">
+        <div class="panel-header">
+          <h2>实验三：DeepSeek 在线大模型（deepseek-chat）20组泉州古建场景实时消融对比</h2>
+          <span class="tag">exp3_deepseek_ablation_benchmark.py</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>评测模式（20组真实场景）</th>
+              <th>国标/非遗条文引用率</th>
+              <th>闽南核心工艺覆盖率</th>
+              <th>红线无冲突合规率</th>
+              <th>专业资质复核提示率</th>
+              <th>平均延迟 / Token</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>DeepSeek 裸跑（Baseline）</td><td>5.0%</td><td>41.2%</td><td>70.0%</td><td>5.0%</td><td>3.49s / 189</td></tr>
+            <tr><td><strong>刺桐智护（50条RAG + Agent 4闭环）</strong></td><td class="highlight">100.0%</td><td class="highlight">77.9%</td><td class="highlight">95.0%</td><td class="highlight">100.0%</td><td>3.46s / 1483</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div id="reportModal" class="modal hidden">
+    <div class="modal-card report-sheet">
+      <div class="modal-actions no-print">
+        <button id="btnPrintReport" class="btn-primary">打印 / 导出 PDF 勘察单</button>
+        <button id="btnCloseReport" class="btn-outline">关闭</button>
+      </div>
+      <div id="reportBody" class="a4-preview"></div>
+    </div>
+  </div>
+
+  <div id="apiModal" class="modal hidden">
+    <div class="modal-card small-modal">
+      <div class="panel-header">
+        <h2>大模型运行模式与 API 配置</h2>
+        <button id="btnCloseApi" class="btn-outline">关闭</button>
+      </div>
+      <div class="form-group">
+        <label>运行模式选择</label>
+        <select id="apiModeSelect">
+          <option value="offline">离线演示引擎（路演零延迟 · 端侧实时像素分析）</option>
+          <option value="online">云端 OpenAI 兼容大模型 API（实时联网推理）</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>API Base URL</label>
+        <input type="text" id="apiBaseUrl" value="https://api.deepseek.com/v1" />
+      </div>
+      <div class="form-group">
+        <label>模型名称（Model ID）</label>
+        <input type="text" id="apiModelName" value="deepseek-chat" />
+      </div>
+      <div class="form-group">
+        <label>API Key（仅保存在当前浏览器内存）</label>
+        <input type="password" id="apiKeyInput" placeholder="sk-xxxxxxxxxxxxxxxx" />
+      </div>
+      <div class="modal-footer">
+        <button id="btnSaveApi" class="btn-primary">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

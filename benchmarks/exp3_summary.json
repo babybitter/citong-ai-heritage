@@ -1,0 +1,23 @@
+{
+  "model": "deepseek-chat (https://api.deepseek.com)",
+  "total_cases": 20,
+  "baseline_metrics": {
+    "craft_coverage_rate": 0.4125,
+    "std_citation_rate": 0.05,
+    "review_notice_rate": 0.05,
+    "redline_violation_rate": 0.3,
+    "compliant_no_violation_rate": 0.7,
+    "mean_latency_s": 3.491,
+    "mean_tokens": 189.4
+  },
+  "citong_rag_metrics": {
+    "craft_coverage_rate": 0.7792,
+    "std_citation_rate": 1.0,
+    "review_notice_rate": 1.0,
+    "redline_violation_rate": 0.05,
+    "compliant_no_violation_rate": 0.95,
+    "rewrite_triggered_count": 3,
+    "mean_latency_s": 3.465,
+    "mean_tokens": 1483.8
+  }
+}

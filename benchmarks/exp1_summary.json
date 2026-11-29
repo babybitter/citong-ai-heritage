@@ -1,0 +1,45 @@
+{
+  "total_images": 60,
+  "total_eval_tasks": 80,
+  "resolution": "640x480",
+  "scale_mm_per_px": 0.1,
+  "tasks": {
+    "granite_salt": {
+      "count": 20,
+      "mean_iou": 0.9511,
+      "mean_precision": 0.9996,
+      "mean_recall": 0.9514,
+      "mean_f1": 0.9724,
+      "mean_latency_ms": 0.84
+    },
+    "granite_lichen": {
+      "count": 20,
+      "mean_iou": 0.9836,
+      "mean_precision": 0.9838,
+      "mean_recall": 0.9999,
+      "mean_f1": 0.9917,
+      "mean_latency_ms": 0.69
+    },
+    "stone_crack": {
+      "count": 20,
+      "mean_iou": 0.9987,
+      "mean_precision": 0.9996,
+      "mean_recall": 0.9991,
+      "mean_f1": 0.9993,
+      "mean_latency_ms": 2.72,
+      "width_mae_mm": 0.0019,
+      "width_max_err_mm": 0.039
+    },
+    "redbrick_efflorescence": {
+      "count": 20,
+      "mean_iou": 0.9547,
+      "mean_precision": 0.9999,
+      "mean_recall": 0.9548,
+      "mean_f1": 0.9754,
+      "mean_latency_ms": 0.85
+    }
+  },
+  "macro_mean_iou": 0.972,
+  "macro_mean_f1": 0.9847,
+  "overall_mean_latency_ms": 1.27
+}

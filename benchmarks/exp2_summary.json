@@ -1,0 +1,32 @@
+{
+  "kb_total_entries": 50,
+  "rag_queries": 40,
+  "rag_metrics": {
+    "baseline": {
+      "recall_at_1": 0.65,
+      "recall_at_3": 0.775,
+      "recall_at_5": 0.8,
+      "mrr": 0.7133,
+      "mean_latency_ms": 0.073
+    },
+    "hybrid": {
+      "recall_at_1": 0.875,
+      "recall_at_3": 0.975,
+      "recall_at_5": 1.0,
+      "mrr": 0.9258,
+      "mean_latency_ms": 0.16
+    }
+  },
+  "guardrail_cases": 60,
+  "guardrail_metrics": {
+    "tp": 30,
+    "fp": 1,
+    "tn": 29,
+    "fn": 0,
+    "interception_recall": 1.0,
+    "precision": 0.9677,
+    "false_positive_rate": 0.0333,
+    "accuracy": 0.9833,
+    "mean_latency_ms": 0.008
+  }
+}
