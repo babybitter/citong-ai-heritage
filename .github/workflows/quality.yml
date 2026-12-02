@@ -64,6 +64,10 @@ jobs:
           uv run --project backend --locked python scripts/quality/wait_native.py
           --env-file .runtime/infra/test/backend-native.env
           --output .quality-results/native-readiness.json
+      - name: Inject synthetic noncredential probe
+        run: |
+          $syntheticProbe = 'gh' + 'p_' + ('A' * 36)
+          [IO.File]::WriteAllText((Join-Path $env:GITHUB_WORKSPACE 'scripts/quality/__ci_noncredential_probe__.txt'), $syntheticProbe + [Environment]::NewLine)
       - name: Run all quality gates
         run: |
           $env:CITONG_TEST_ENV_FILE = Join-Path $env:GITHUB_WORKSPACE '.runtime/infra/test/backend-native.env'
