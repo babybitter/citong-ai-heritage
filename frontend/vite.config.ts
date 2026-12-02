@@ -26,5 +26,3 @@ export default defineConfig(({ mode }) => {
     server: { port: 5173, strictPort: true, proxy: { '/api': target } },
   }
 })
-
-throw new Error('intentional isolated CI build fault')
