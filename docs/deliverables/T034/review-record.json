@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0",
+  "task_id": "T034",
+  "plan_version": "0.2.1",
+  "decision": "通过",
+  "reviewer": "Codex /root（独立QA）",
+  "reviewer_role": "QA",
+  "reviewed_at": "2026-12-02T13:14:07.230864+08:00",
+  "executed_by": "Agent /root/shell_resume（BE）",
+  "scope": "原T034可执行设计合同：分对象状态/前置/精确引用与不可变报告样例；不是实际领域HTTP、专业签认、报告存储发布、任务引擎、M2或生产验收。",
+  "method": [
+    "读取原T005/T032/T033/T036接缝、v3源码/矩阵/53条件与报告版本规则，逐条对照原两项验收。",
+    "新独占目录从v3冻结包提取75文件、逐hash检查、新锁环境52项合同测试零跳过、真实T033 PG reader的8项绑定探针、Ruff check/format均通过。",
+    "独立调用已验T036实际评估器验证专业后行政收口反例；读取另一独立BE全部23映射/29纯评估器探针及v3三处修正，保留旧失败与环境纠正。"
+  ],
+  "input_files": [
+    {
+      "path": "docs/deliverables/T005/authorization-and-signoff-matrix.md",
+      "sha256": "3214043074332927aaa8b45379f56ca3daa7813685b58c30ecfba05926be003f"
+    },
+    {
+      "path": "docs/deliverables/T005/review-record.json",
+      "sha256": "ab55d28f7af9803d79fa4e1762d9a66949f75bf2d85a6b353310ea60b2ef6815"
+    },
+    {
+      "path": "docs/deliverables/T024/m1-design-handoff.md",
+      "sha256": "6c2154f1587233b0986aa6ce532e443fcaa47ef683f3cbb1444242e9df9beba4"
+    },
+    {
+      "path": "docs/deliverables/T024/review-record.json",
+      "sha256": "9f3a32d4e56ee2f2eba6fd3bc9951a148db04a0250b6e754da24fc5fa7528486"
+    },
+    {
+      "path": "docs/deliverables/T032/observation-condition-relationship-model.md",
+      "sha256": "66cefc84d68ced32c1bf0976b3b94fe1e1f290404e3de5008b622944ef093423"
+    },
+    {
+      "path": "docs/deliverables/T032/review-record.json",
+      "sha256": "488de8f14cdbf184bd11f828d5833f439f1a691726b642efaa5de46cfcc0aa84"
+    },
+    {
+      "path": "docs/deliverables/T032/source-manifest.json",
+      "sha256": "bef9e16e0733a6705430b6bf7bb9175cdc523d12ca4fe1dfef1099f1a3f9dde9"
+    },
+    {
+      "path": "docs/deliverables/T033/evidence-lineage-and-version-model.md",
+      "sha256": "3d7c90b40802a5f37138fd86b0f25ce00f175be129dee540b92e2042190999b3"
+    },
+    {
+      "path": "docs/deliverables/T033/review-record.json",
+      "sha256": "06de8c485cd18aa59be2d7b3e07d4206e605509ad478e71f71d1e3914530a681"
+    },
+    {
+      "path": "docs/deliverables/T033/source-manifest.json",
+      "sha256": "b0721bea80be4d87c3ffef0382c7113674e7c267a31fc4eac1bfd5dd4eefcf1e"
+    },
+    {
+      "path": "docs/deliverables/T034/business-state-and-report-version-model.md",
+      "sha256": "96438b9e30fa6078f1a7edd9c2a708d9e35a0dbf8856e8ba8a6eccbde202a9db"
+    },
+    {
+      "path": "docs/deliverables/T034/business-state-matrix.json",
+      "sha256": "7f59b472b7e7a78a0c90b883b1a9f406a8dccc8ce82a7e792b2ddf6c3746d3bc"
+    },
+    {
+      "path": "docs/deliverables/T034/condition-definitions.json",
+      "sha256": "c6e575a2844b223a7f8c22c662018aae3b1fde81024e8c6d6cdb13ba6d0a3d74"
+    },
+    {
+      "path": "docs/deliverables/T034/history/contract-v1/history-manifest.json",
+      "sha256": "5b8cc731d07f640e6d9c3a6b1510485119f1df270fb4465f1550996b78d64781"
+    },
+    {
+      "path": "docs/deliverables/T034/history/contract-v1/source-manifest.json",
+      "sha256": "445b1868c6903698c5c7bc4f306f1dd903a5138cd410706f8200876421a882ab"
+    },
+    {
+      "path": "docs/deliverables/T034/history/contract-v1/source-snapshot.zip",
+      "sha256": "776c1d04d8986e2d9da1e8f9b73d489adf1fd43219c20dac3c28f0a1813d5c38"
+    },
+    {
+      "path": "docs/deliverables/T034/history/contract-v2/history-manifest.json",
+      "sha256": "c5aee8df20330a83da4b9361e781f91c1df8bfbec94d2223bb6e0f299be52d59"
+    },
+    {
+      "path": "docs/deliverables/T034/history/contract-v2/source-manifest.json",
+      "sha256": "9c7e4705776fc6402a6b7ff803ffab9c9cc7352f2b77afec5a089df424ebf7e6"
+    },
+    {
+      "path": "docs/deliverables/T034/history/contract-v2/source-snapshot.zip",
+      "sha256": "e401db8d64e05ee83a61a4bd8bf21edb38cb9730c2f1a8b20347c37a528e3ac9"
+    },
+    {
+      "path": "docs/deliverables/T034/input-manifest.json",
+      "sha256": "534080cf106ed7aa8d7ed2c89b46b169bdad1f5955b6d809d5867345ea48025a"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/authorization-mapping-precheck.json",
+      "sha256": "f92ca2087a6bfb6971344a239b762eb00a2c0d2c988a240c457e80d08f2b1c9d"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/authorization-mapping-precheck.md",
+      "sha256": "17d13da9203ea9a77994145f732091e2ca38679b14c11d0107ad4ba36bd0f2b0"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/authorization-mapping-probe.py",
+      "sha256": "35e1fa826c5ed16c4e910ff4cbdea08cd7a32d7ba8838160466848871f606a9a"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/database-contract-probe.json",
+      "sha256": "bcc2573870b4cdc360a49274c841fbfc894f8635b8fcaf9d9baf980a7930898a"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/database-contract-probe.log",
+      "sha256": "a6f8163fa3c6784c72a2903c4ec82f9439a36e5c9bbb8d02641fcb89beb3c6dd"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/format.log",
+      "sha256": "177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/independent-summary.json",
+      "sha256": "6e63fb961acaec8c325d40271066848d04be373ad31a3ba0bb3446d41d46af46"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/independent-verification.md",
+      "sha256": "4d7ef537e798168689394db427eeaf18b3835ab681b3ebc4531dccdb4e8529da"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/install.log",
+      "sha256": "2edb2ebe45e9a9b66be38575f16a7bb6af48a67f2d2d2963596635f5eee909fa"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/lint.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/pre-01-followup-guard.json",
+      "sha256": "9872c92700d0316116aa9a22b50f513f2e562733b542c12a9452a8356efcf2d9"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/tests.log",
+      "sha256": "e6cf3140159cec0e0e36c53fa1ae0d35f28eb376dc9c85dc05f0d1a9b6aa5fa3"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/tests.xml",
+      "sha256": "208a6b4f1631c9b1f625ba1c6698e58654b821dd6a0b7b16c7ef0cf4988fb692"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v2/close-guard-probe-after-environment-correction.json",
+      "sha256": "e396615637bd30f25882b2f2f33c42acded4f84aa95020f2858809b9d51fc4c4"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v2/close-guard-probe.log",
+      "sha256": "9a6a4e1e2c3a0a5c274a01ee05586fb6c644b6abe8ca6021e727b2cf56dc245b"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v2/database-contract-probe.json",
+      "sha256": "1a598eed39f0a3e35de04ab6c4520712049d2201c647749b3e9c55abbbefa188"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v2/database-contract-probe.log",
+      "sha256": "79bc24e8138e00dd2a1064eeec415090d953a45eb1eb6d9e7fb58df2f94b72a4"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v2/environment-correction.md",
+      "sha256": "0b1ee54a4a201437fff3dec63d3fe7a4feb19438268f4605f8dbdb62c3218e4b"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v2/independent-summary.json",
+      "sha256": "f51a64a42775f4ae755684cbca437a320039789588728124c28db0ecf1c1703b"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v2/install.log",
+      "sha256": "03099d25c0e53bf63f3efb67677d7dacf53cf1d68adbc02ca1612fb0f655384f"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v2/tests.log",
+      "sha256": "ec490742a0c4c25be8167a186f79ddb2926c95d4051219b13dd627b749740826"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v2/tests.xml",
+      "sha256": "18a488d941694a0e8e0b13a8575c099b0fe9462295ff58939e631c93c4124cf0"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v3/close-guard-probe.json",
+      "sha256": "49964634caed9a58175163cb2b93a3ee2114717feb1fa0a34a7c77e842a1db84"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v3/close-guard-probe.log",
+      "sha256": "67fbe80635ad7f45d9e2dad135c7f1f246e0428c4a3082d91193c3273501eba4"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v3/database-contract-probe.json",
+      "sha256": "c0a00da55f2ee31234176a6ab18ea7a6ca08ff2895962e8a15e4c0161e16c85f"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v3/database-contract-probe.log",
+      "sha256": "b97680fefd9f7af74b38163db586a4f46a0071863cd92f73044939e789af32c4"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v3/format.log",
+      "sha256": "177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v3/independent-summary.json",
+      "sha256": "ace8a6c512ad293459e1f0f1ddf8353fdc2afe9e750d51853626937f7287ed53"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v3/install.log",
+      "sha256": "1f9c52fe4724dca85609026ec87934d092a9efef28811ad55c749440e431081a"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v3/lint.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v3/tests.log",
+      "sha256": "3332fad93e23fa76604039ec34e49ef47577876f949b3ae09699ceb4a028e89a"
+    },
+    {
+      "path": "docs/deliverables/T034/qa/v3/tests.xml",
+      "sha256": "202b48e1d777148a0d2165cee3c60ec70d2479549b73f891d2d1e19a6e67c58e"
+    },
+    {
+      "path": "docs/deliverables/T034/source-manifest.json",
+      "sha256": "342a2912af77ecd67d6a3302b78dffdc6917f4d0b07311b5523e435b3d67d70f"
+    },
+    {
+      "path": "docs/deliverables/T034/source-snapshot.zip",
+      "sha256": "e8b3d675854cbc5c8e2ed40692741214507b5b7cbb8ec08ecd148eef41ddc5ae"
+    },
+    {
+      "path": "docs/deliverables/T034/v3-replay-summary.json",
+      "sha256": "78fc4c40b1781be45498c1645725be0b1d8c8f5a3d9d0f084fe836498334562a"
+    },
+    {
+      "path": "docs/deliverables/T034/verification-evidence.md",
+      "sha256": "fd55d4d6c77fee4b18cd6da71f3d418d8c1ef24d40aaedf2a59ae69c501cbc66"
+    },
+    {
+      "path": "docs/deliverables/T036/implementation-action-map.json",
+      "sha256": "2c4128b673989c5a7ad57adf9b3339500f802513cd5ec45ff7a93c65882cc046"
+    },
+    {
+      "path": "docs/deliverables/T036/project-authorization-implementation.md",
+      "sha256": "4f5ad25b6c0c2b1564ad207550113218f0f7238ffec22730047e1742eb0441ac"
+    },
+    {
+      "path": "docs/deliverables/T036/review-record.json",
+      "sha256": "2f124b16e3339e3df4fd33548f40be433a4c14a32bed1601cd78cf9d5057294f"
+    },
+    {
+      "path": "docs/deliverables/T036/source-manifest.json",
+      "sha256": "3551511009829a238467511138f9663aa9638acbbce1fa3d2c5bc735a79fa201"
+    }
+  ],
+  "acceptance_results": [
+    {
+      "acceptance_index": 1,
+      "result": "通过",
+      "basis": "8对象55迁移的角色、当前权限、状态/版本/必要精确引用、事务/异步副作用与后继责任完整；53条件无漏项。错误guard映射已修为明确专用适配待注册，重试当前指派补齐；None不是通用放行。",
+      "evidence_paths": [
+        "docs/deliverables/T034/business-state-and-report-version-model.md",
+        "docs/deliverables/T034/business-state-matrix.json",
+        "docs/deliverables/T034/condition-definitions.json",
+        "docs/deliverables/T034/qa/independent-verification.md",
+        "docs/deliverables/T034/qa/authorization-mapping-precheck.json",
+        "docs/deliverables/T034/qa/v3/independent-summary.json",
+        "docs/deliverables/T034/qa/v3/close-guard-probe.json"
+      ]
+    },
+    {
+      "acceptance_index": 2,
+      "result": "通过",
+      "basis": "52合同用例和真实PG8项证据绑定通过：分析成功不产生专业决定、缺反馈/专业验收拒绝闭环、稳定主体自审/审核发布分离、输入变化使旧审核失效；已发布样例固定正文/来源/版本/摘要，知识变化、修订和作废不回写旧payload。实际报告服务及专业reader仍交原后继实现。",
+      "evidence_paths": [
+        "docs/deliverables/T034/source-snapshot.zip",
+        "docs/deliverables/T034/source-manifest.json",
+        "docs/deliverables/T034/verification-evidence.md",
+        "docs/deliverables/T034/qa/independent-verification.md",
+        "docs/deliverables/T034/qa/v3/tests.xml",
+        "docs/deliverables/T034/qa/v3/database-contract-probe.json",
+        "docs/deliverables/T034/qa/v2/environment-correction.md"
+      ]
+    }
+  ],
+  "blocking_findings": [],
+  "closed_findings": [
+    {
+      "id": "T034-QA-PRE-01",
+      "resolution": "专业后行政关闭设未注册专用guard；禁止改professional_required，root实际评估器反例通过。"
+    },
+    {
+      "id": "T034-QA-PRE-02",
+      "alias": "T034-AUTH-PRE-02",
+      "resolution": "SOP/报告缺证据退回保留专业独立性但专用guard未注册，禁止伪改evidence_ready/更换漏作者排除的通用action。"
+    },
+    {
+      "id": "T034-QA-PRE-03",
+      "alias": "T034-AUTH-PRE-03",
+      "resolution": "analysis.retry补current_assignment及缺失负例，保留现有analysis.request权限。"
+    }
+  ],
+  "remaining_conditions": [
+    "34条迁移仍须原后继服务注册专用action/权威adapter；未注册默认拒绝，非当前设计阻断。",
+    "T055/T061等负责真实决定/报告持久化、事务CAS/幂等审计、受控发布/作废与渲染；contract_fixture不可作为真实依据。",
+    "真实EX/现场授权、容器持久化、远端CI与正式M2/恢复/上线门槛继续保留。"
+  ]
+}
