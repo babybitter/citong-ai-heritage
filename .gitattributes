@@ -1,0 +1,3 @@
+# Preserve exact bytes of versioned evidence, generated contracts and source snapshots.
+# Formatters define source style; Git must not rewrite hashed inputs on checkout/add.
+* -text

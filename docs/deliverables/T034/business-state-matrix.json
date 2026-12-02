@@ -1,0 +1,1630 @@
+{
+  "contract_version": "T034-v3",
+  "scope": "engineering_contract_only",
+  "production_handlers_registered": false,
+  "current_authorization": "T036 resources; no ContractContext accepted from request bodies",
+  "transitions": [
+    {
+      "object_kind": "inspection",
+      "id": "inspection.submit",
+      "sources": [
+        "draft"
+      ],
+      "target": "submitted",
+      "authority": "assigned I; M/E with capture.execute",
+      "guard_action": "observation.submit",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_assignment",
+        "required_capture_complete",
+        "storage_confirmed",
+        "evidence_bound"
+      ],
+      "required_references": [
+        "observation",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "freeze_submission_refs"
+      ],
+      "asynchronous_effects": [
+        "request_review_dispatch"
+      ],
+      "implementation_owner": "T047/T048/T049"
+    },
+    {
+      "object_kind": "inspection",
+      "id": "inspection.route_review",
+      "sources": [
+        "submitted"
+      ],
+      "target": "awaiting_review",
+      "authority": "M or limited dispatch service",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "assignment_recorded"
+      ],
+      "required_references": [
+        "observation",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T047/T055"
+    },
+    {
+      "object_kind": "inspection",
+      "id": "inspection.request_evidence",
+      "sources": [
+        "awaiting_review"
+      ],
+      "target": "needs_supplement",
+      "authority": "assigned independent E",
+      "guard_action": "review.evidence.request",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "missing_items_recorded"
+      ],
+      "required_references": [
+        "observation"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "preserve_prior_submission"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T055"
+    },
+    {
+      "object_kind": "inspection",
+      "id": "inspection.supplement",
+      "sources": [
+        "needs_supplement"
+      ],
+      "target": "submitted",
+      "authority": "assigned I; M/E with capture.execute",
+      "guard_action": "observation.supplement",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_assignment",
+        "required_capture_complete",
+        "storage_confirmed",
+        "evidence_bound"
+      ],
+      "required_references": [
+        "observation",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_observation_version",
+        "invalidate_old_review_binding"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T048/T049"
+    },
+    {
+      "object_kind": "inspection",
+      "id": "inspection.complete",
+      "sources": [
+        "awaiting_review"
+      ],
+      "target": "completed",
+      "authority": "server projection of a valid independent decision",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "professional_decision_current",
+        "unresolved_requirements_absent"
+      ],
+      "required_references": [
+        "observation",
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T055/T065"
+    },
+    {
+      "object_kind": "inspection",
+      "id": "inspection.cancel",
+      "sources": [
+        "draft",
+        "submitted",
+        "awaiting_review",
+        "needs_supplement"
+      ],
+      "target": "cancelled",
+      "authority": "M",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "cancellation_scope_recorded"
+      ],
+      "required_references": [],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "retain_uncovered_plan_denominator"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T047"
+    },
+    {
+      "object_kind": "analysis",
+      "id": "analysis.start",
+      "sources": [
+        "queued"
+      ],
+      "target": "running",
+      "authority": "limited worker and current initiator",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "lease_current",
+        "fencing_current",
+        "current_initiator_authority"
+      ],
+      "required_references": [
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T050/T077"
+    },
+    {
+      "object_kind": "analysis",
+      "id": "analysis.wait_human",
+      "sources": [
+        "running"
+      ],
+      "target": "waiting_human",
+      "authority": "limited worker",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "checkpoint_saved"
+      ],
+      "required_references": [
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T081/T088"
+    },
+    {
+      "object_kind": "analysis",
+      "id": "analysis.resume",
+      "sources": [
+        "waiting_human"
+      ],
+      "target": "queued",
+      "authority": "authorized human; no professional approval implied",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "human_resume_recorded",
+        "checkpoint_current"
+      ],
+      "required_references": [
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "schedule_new_attempt"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T081/T088"
+    },
+    {
+      "object_kind": "analysis",
+      "id": "analysis.succeed",
+      "sources": [
+        "running"
+      ],
+      "target": "succeeded",
+      "authority": "limited worker and current initiator",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "lease_current",
+        "fencing_current",
+        "output_registered",
+        "current_initiator_authority"
+      ],
+      "required_references": [
+        "evidence_snapshot",
+        "model"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_model_output_only"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T050/T077"
+    },
+    {
+      "object_kind": "analysis",
+      "id": "analysis.fail",
+      "sources": [
+        "queued",
+        "running"
+      ],
+      "target": "failed",
+      "authority": "limited worker",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "failure_recorded",
+        "fencing_current"
+      ],
+      "required_references": [],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "keep_manual_work_available"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T050"
+    },
+    {
+      "object_kind": "analysis",
+      "id": "analysis.retry",
+      "sources": [
+        "failed"
+      ],
+      "target": "queued",
+      "authority": "authorized requester",
+      "guard_action": "analysis.request",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_assignment",
+        "retry_policy_allows",
+        "attempt_version_new"
+      ],
+      "required_references": [
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_attempt"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T050"
+    },
+    {
+      "object_kind": "analysis",
+      "id": "analysis.cancel",
+      "sources": [
+        "queued",
+        "running",
+        "waiting_human"
+      ],
+      "target": "cancelled",
+      "authority": "authorized requester/coordinator",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "cancel_generation_advanced"
+      ],
+      "required_references": [],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T050"
+    },
+    {
+      "object_kind": "condition_professional",
+      "id": "condition.confirm",
+      "sources": [
+        "pending_verification"
+      ],
+      "target": "confirmed",
+      "authority": "independent E decision projection",
+      "guard_action": "review.decide",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "professional_decision_current",
+        "evidence_bound"
+      ],
+      "required_references": [
+        "condition",
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T053/T055"
+    },
+    {
+      "object_kind": "condition_professional",
+      "id": "condition.monitor",
+      "sources": [
+        "confirmed",
+        "awaiting_recheck"
+      ],
+      "target": "monitoring",
+      "authority": "independent E",
+      "guard_action": "review.decide",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "professional_decision_current"
+      ],
+      "required_references": [
+        "condition",
+        "decision",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T053/T060"
+    },
+    {
+      "object_kind": "condition_professional",
+      "id": "condition.request_action",
+      "sources": [
+        "confirmed",
+        "monitoring"
+      ],
+      "target": "action_required",
+      "authority": "M executing an existing E decision",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "professional_decision_current",
+        "action_scope_recorded"
+      ],
+      "required_references": [
+        "condition",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [
+        "create_followup_once"
+      ],
+      "implementation_owner": "T053/T058"
+    },
+    {
+      "object_kind": "condition_professional",
+      "id": "condition.await_recheck",
+      "sources": [
+        "action_required",
+        "monitoring"
+      ],
+      "target": "awaiting_recheck",
+      "authority": "server projection of submitted followup feedback",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "feedback_submitted",
+        "evidence_bound"
+      ],
+      "required_references": [
+        "condition",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T058/T059"
+    },
+    {
+      "object_kind": "condition_professional",
+      "id": "condition.archive",
+      "sources": [
+        "confirmed",
+        "monitoring",
+        "awaiting_recheck"
+      ],
+      "target": "archived",
+      "authority": "M after independent E review",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "feedback_submitted",
+        "professional_acceptance_current",
+        "administrative_closure_current",
+        "all_required_followups_satisfied"
+      ],
+      "required_references": [
+        "condition",
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "retain_historical_condition_identity"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T054/T060"
+    },
+    {
+      "object_kind": "condition_professional",
+      "id": "condition.reopen",
+      "sources": [
+        "archived"
+      ],
+      "target": "pending_verification",
+      "authority": "M arranging a new review round",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "reopen_reason_and_assignment"
+      ],
+      "required_references": [
+        "condition"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_new_review_round"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T054"
+    },
+    {
+      "object_kind": "review",
+      "id": "review.assign",
+      "sources": [
+        "unassigned"
+      ],
+      "target": "assigned",
+      "authority": "M",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "assignee_scope_and_independence_checked"
+      ],
+      "required_references": [
+        "observation",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T055"
+    },
+    {
+      "object_kind": "review",
+      "id": "review.accept",
+      "sources": [
+        "assigned"
+      ],
+      "target": "in_review",
+      "authority": "assigned independent E",
+      "guard_action": "review.accept",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete"
+      ],
+      "required_references": [
+        "observation",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T055"
+    },
+    {
+      "object_kind": "review",
+      "id": "review.return",
+      "sources": [
+        "in_review"
+      ],
+      "target": "needs_evidence",
+      "authority": "assigned independent E",
+      "guard_action": "review.evidence.request",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "missing_items_recorded"
+      ],
+      "required_references": [
+        "observation"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T055"
+    },
+    {
+      "object_kind": "review",
+      "id": "review.reassign_after_evidence",
+      "sources": [
+        "needs_evidence",
+        "disputed"
+      ],
+      "target": "assigned",
+      "authority": "M",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "new_submission_version",
+        "assignee_scope_and_independence_checked"
+      ],
+      "required_references": [
+        "observation",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "invalidate_old_review_binding"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T055"
+    },
+    {
+      "object_kind": "review",
+      "id": "review.confirmed",
+      "sources": [
+        "in_review"
+      ],
+      "target": "confirmed",
+      "authority": "assigned independent E",
+      "guard_action": "review.decide",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "evidence_bound",
+        "professional_decision_current"
+      ],
+      "required_references": [
+        "observation",
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_decision_preserve_model_output"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T055/T056"
+    },
+    {
+      "object_kind": "review",
+      "id": "review.corrected",
+      "sources": [
+        "in_review"
+      ],
+      "target": "corrected",
+      "authority": "assigned independent E",
+      "guard_action": "review.decide",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "evidence_bound",
+        "professional_decision_current"
+      ],
+      "required_references": [
+        "observation",
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_decision_preserve_model_output"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T055/T056"
+    },
+    {
+      "object_kind": "review",
+      "id": "review.false_positive",
+      "sources": [
+        "in_review"
+      ],
+      "target": "false_positive",
+      "authority": "assigned independent E",
+      "guard_action": "review.decide",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "evidence_bound",
+        "professional_decision_current"
+      ],
+      "required_references": [
+        "observation",
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_decision_preserve_model_output"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T055/T056"
+    },
+    {
+      "object_kind": "review",
+      "id": "review.dispute",
+      "sources": [
+        "confirmed",
+        "corrected",
+        "false_positive"
+      ],
+      "target": "disputed",
+      "authority": "M/I/E within allowed scope",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "dispute_recorded"
+      ],
+      "required_references": [
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "retain_original_decision",
+        "request_independent_second_opinion"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T055"
+    },
+    {
+      "object_kind": "followup",
+      "id": "followup.start",
+      "sources": [
+        "unclaimed"
+      ],
+      "target": "in_progress",
+      "authority": "assigned executor",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_assignment"
+      ],
+      "required_references": [],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T058"
+    },
+    {
+      "object_kind": "followup",
+      "id": "followup.feedback",
+      "sources": [
+        "in_progress"
+      ],
+      "target": "feedback_submitted",
+      "authority": "assigned executor",
+      "guard_action": "followup.feedback",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_assignment",
+        "feedback_submitted",
+        "storage_confirmed",
+        "evidence_bound"
+      ],
+      "required_references": [
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "freeze_feedback_version"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T059"
+    },
+    {
+      "object_kind": "followup",
+      "id": "followup.route_acceptance",
+      "sources": [
+        "feedback_submitted"
+      ],
+      "target": "awaiting_acceptance",
+      "authority": "M arranging independent acceptance",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "acceptance_assignee_independent"
+      ],
+      "required_references": [
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T058/T060"
+    },
+    {
+      "object_kind": "followup",
+      "id": "followup.accept_professional",
+      "sources": [
+        "awaiting_acceptance"
+      ],
+      "target": "professionally_checked",
+      "authority": "assigned E not feedback executor",
+      "guard_action": "followup.close.professional",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "feedback_submitted",
+        "closure_conditions_met",
+        "professional_decision_current"
+      ],
+      "required_references": [
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_professional_acceptance"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T060"
+    },
+    {
+      "object_kind": "followup",
+      "id": "followup.close_professional_case",
+      "sources": [
+        "professionally_checked"
+      ],
+      "target": "closed",
+      "authority": "M not feedback executor",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_assignment",
+        "stable_actor_independent",
+        "feedback_submitted",
+        "professional_acceptance_current",
+        "closure_conditions_met"
+      ],
+      "required_references": [
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_administrative_closure",
+        "do_not_auto_archive_condition"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T060"
+    },
+    {
+      "object_kind": "followup",
+      "id": "followup.close_administrative_case",
+      "sources": [
+        "awaiting_acceptance"
+      ],
+      "target": "closed",
+      "authority": "M not feedback executor; nonprofessional only",
+      "guard_action": "followup.close.administrative",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_assignment",
+        "stable_actor_independent",
+        "feedback_submitted",
+        "professional_required_false",
+        "closure_conditions_met"
+      ],
+      "required_references": [
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_administrative_closure",
+        "do_not_auto_archive_condition"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T060"
+    },
+    {
+      "object_kind": "followup",
+      "id": "followup.return",
+      "sources": [
+        "awaiting_acceptance",
+        "professionally_checked"
+      ],
+      "target": "in_progress",
+      "authority": "appropriate independent acceptance actor",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "missing_items_recorded",
+        "stable_actor_independent"
+      ],
+      "required_references": [
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "invalidate_prior_acceptance_for_new_feedback"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T060"
+    },
+    {
+      "object_kind": "followup",
+      "id": "followup.cancel",
+      "sources": [
+        "unclaimed",
+        "in_progress",
+        "feedback_submitted",
+        "awaiting_acceptance"
+      ],
+      "target": "cancelled",
+      "authority": "M",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "cancellation_scope_recorded"
+      ],
+      "required_references": [],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "cancellation_does_not_satisfy_closure"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T058"
+    },
+    {
+      "object_kind": "sop_template",
+      "id": "sop.submit",
+      "sources": [
+        "draft"
+      ],
+      "target": "in_review",
+      "authority": "authorized M/E/I/K compiler",
+      "guard_action": "sop.draft",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "template_scope_and_steps_complete"
+      ],
+      "required_references": [
+        "template"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T085/T086"
+    },
+    {
+      "object_kind": "sop_template",
+      "id": "sop.approve",
+      "sources": [
+        "in_review"
+      ],
+      "target": "reviewed",
+      "authority": "independent E",
+      "guard_action": "sop.review",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "professional_decision_current"
+      ],
+      "required_references": [
+        "template",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T086"
+    },
+    {
+      "object_kind": "sop_template",
+      "id": "sop.return",
+      "sources": [
+        "in_review"
+      ],
+      "target": "draft",
+      "authority": "independent E",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "missing_items_recorded"
+      ],
+      "required_references": [
+        "template"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T086"
+    },
+    {
+      "object_kind": "sop_template",
+      "id": "sop.publish",
+      "sources": [
+        "reviewed"
+      ],
+      "target": "published",
+      "authority": "M with explicit sop.publish",
+      "guard_action": "sop.publish",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "review_content_digest_current",
+        "professional_decision_current"
+      ],
+      "required_references": [
+        "template",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "freeze_template_version",
+        "existing_instances_keep_bound_version"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T085/T086"
+    },
+    {
+      "object_kind": "sop_template",
+      "id": "sop.disable",
+      "sources": [
+        "published"
+      ],
+      "target": "disabled",
+      "authority": "M",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "disable_impact_recorded"
+      ],
+      "required_references": [
+        "template"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_disable_event_preserve_content"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T085/T096"
+    },
+    {
+      "object_kind": "sop_instance",
+      "id": "sop_instance.start",
+      "sources": [
+        "not_started"
+      ],
+      "target": "running",
+      "authority": "assigned executor",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_assignment",
+        "published_template_bound"
+      ],
+      "required_references": [
+        "template",
+        "sop_instance"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T087"
+    },
+    {
+      "object_kind": "sop_instance",
+      "id": "sop_instance.wait_expert",
+      "sources": [
+        "running"
+      ],
+      "target": "waiting_expert",
+      "authority": "workflow projection; no automated signature",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "professional_step_pending"
+      ],
+      "required_references": [
+        "template",
+        "sop_instance",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T087/T088"
+    },
+    {
+      "object_kind": "sop_instance",
+      "id": "sop_instance.expert_resume",
+      "sources": [
+        "waiting_expert"
+      ],
+      "target": "running",
+      "authority": "assigned independent E",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "professional_decision_current",
+        "evidence_bound"
+      ],
+      "required_references": [
+        "template",
+        "sop_instance",
+        "decision",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_step_decision_once"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T088"
+    },
+    {
+      "object_kind": "sop_instance",
+      "id": "sop_instance.block",
+      "sources": [
+        "running",
+        "waiting_expert"
+      ],
+      "target": "blocked",
+      "authority": "workflow projection",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "blocking_reason_recorded",
+        "checkpoint_saved"
+      ],
+      "required_references": [
+        "template",
+        "sop_instance"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T087/T089"
+    },
+    {
+      "object_kind": "sop_instance",
+      "id": "sop_instance.resume_work",
+      "sources": [
+        "blocked",
+        "paused"
+      ],
+      "target": "running",
+      "authority": "authorized coordinator",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "blockers_resolved",
+        "pending_professional_gates_absent",
+        "checkpoint_current"
+      ],
+      "required_references": [
+        "template",
+        "sop_instance"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T089"
+    },
+    {
+      "object_kind": "sop_instance",
+      "id": "sop_instance.resume_wait",
+      "sources": [
+        "blocked",
+        "paused"
+      ],
+      "target": "waiting_expert",
+      "authority": "authorized coordinator",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "blockers_resolved",
+        "professional_step_pending",
+        "checkpoint_current"
+      ],
+      "required_references": [
+        "template",
+        "sop_instance",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T089"
+    },
+    {
+      "object_kind": "sop_instance",
+      "id": "sop_instance.pause",
+      "sources": [
+        "running",
+        "waiting_expert"
+      ],
+      "target": "paused",
+      "authority": "authorized coordinator",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "checkpoint_saved"
+      ],
+      "required_references": [
+        "template",
+        "sop_instance"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T089"
+    },
+    {
+      "object_kind": "sop_instance",
+      "id": "sop_instance.complete",
+      "sources": [
+        "running"
+      ],
+      "target": "completed",
+      "authority": "projection of all required steps",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "required_steps_complete",
+        "professional_steps_satisfied",
+        "pending_professional_gates_absent"
+      ],
+      "required_references": [
+        "template",
+        "sop_instance",
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "completion_not_report_publication"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T087/T090"
+    },
+    {
+      "object_kind": "sop_instance",
+      "id": "sop_instance.cancel",
+      "sources": [
+        "not_started",
+        "running",
+        "waiting_expert",
+        "paused",
+        "blocked"
+      ],
+      "target": "cancelled",
+      "authority": "M",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "cancellation_scope_recorded"
+      ],
+      "required_references": [
+        "template",
+        "sop_instance"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "retain_checkpoint_and_signed_steps"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T089"
+    },
+    {
+      "object_kind": "report",
+      "id": "report.submit",
+      "sources": [
+        "draft"
+      ],
+      "target": "in_review",
+      "authority": "authorized M/I/E compiler",
+      "guard_action": "report.draft",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "report_content_complete",
+        "evidence_bound"
+      ],
+      "required_references": [
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "freeze_review_input_digest"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T061"
+    },
+    {
+      "object_kind": "report",
+      "id": "report.approve",
+      "sources": [
+        "in_review"
+      ],
+      "target": "reviewed",
+      "authority": "assigned E distinct from authors/collectors/submitters",
+      "guard_action": "report.review",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "review_content_digest_current",
+        "all_professional_disputes_resolved"
+      ],
+      "required_references": [
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_review_binding"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T061"
+    },
+    {
+      "object_kind": "report",
+      "id": "report.return",
+      "sources": [
+        "in_review"
+      ],
+      "target": "draft",
+      "authority": "assigned independent E",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "current_qualification_and_appointment",
+        "current_assignment",
+        "stable_actor_independent",
+        "authors_complete",
+        "missing_items_recorded"
+      ],
+      "required_references": [
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "invalidate_review_binding"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T061"
+    },
+    {
+      "object_kind": "report",
+      "id": "report.edit_reviewed",
+      "sources": [
+        "reviewed"
+      ],
+      "target": "draft",
+      "authority": "authorized compiler",
+      "guard_action": "report.draft",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "content_revision_new"
+      ],
+      "required_references": [
+        "evidence_snapshot"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "invalidate_review_binding"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T061"
+    },
+    {
+      "object_kind": "report",
+      "id": "report.publish",
+      "sources": [
+        "reviewed"
+      ],
+      "target": "published",
+      "authority": "M or E with report.publish; not reviewer",
+      "guard_action": "report.publish",
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "stable_actor_independent",
+        "review_content_digest_current",
+        "evidence_and_decision_heads_current",
+        "all_professional_disputes_resolved",
+        "audience_and_distribution_allowed"
+      ],
+      "required_references": [
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "freeze_published_bytes_and_exact_refs"
+      ],
+      "asynchronous_effects": [
+        "render_and_notify_by_publication_id_once"
+      ],
+      "implementation_owner": "T061/T062"
+    },
+    {
+      "object_kind": "report",
+      "id": "report.void",
+      "sources": [
+        "published"
+      ],
+      "target": "voided",
+      "authority": "authorized M/E publisher; dedicated void guard required",
+      "guard_action": null,
+      "conditions": [
+        "current_identity_and_membership",
+        "current_action_scope_and_purpose",
+        "void_impact_and_reason_recorded"
+      ],
+      "required_references": [
+        "evidence_snapshot",
+        "decision"
+      ],
+      "transactional_effects": [
+        "append_transition_event",
+        "compare_and_increment_expected_version",
+        "append_minimal_audit",
+        "append_void_event_do_not_modify_published_payload"
+      ],
+      "asynchronous_effects": [],
+      "implementation_owner": "T061/T062"
+    }
+  ],
+  "existing_T032_tracking_state": {
+    "states": [
+      "draft",
+      "tracking",
+      "inactive",
+      "archived",
+      "superseded"
+    ],
+    "meaning": "technical tracking/lineage only, not condition_professional state",
+    "rules": [
+      "reuse T032 revisions and merge/split events",
+      "superseded only by complete restructure event",
+      "archival requires T034 closure conditions in future domain service",
+      "never rewrite accepted 0006 or infer expert confirmation"
+    ]
+  },
+  "new_version_operations": [
+    {
+      "object_kind": "report",
+      "operation": "create_revision",
+      "source": "published",
+      "new_state": "draft",
+      "rule": "new version identity and predecessor reference; old published payload/state history remains"
+    },
+    {
+      "object_kind": "sop_template",
+      "operation": "create_revision",
+      "source": "published",
+      "new_state": "draft",
+      "rule": "new version identity and predecessor reference; old published payload/state history remains"
+    }
+  ]
+}

@@ -13,3 +13,18 @@ desktop.ini
 # Personal / raw privacy exports
 *.xlsx
 *签名*
+
+# Reconstructed application: local dependencies, runtime data and builds
+node_modules/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.runtime/
+.env.*
+!.env.example
+analysis/vendor/
+analysis/verification/
+tmp/
+.quality-results/

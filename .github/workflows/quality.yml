@@ -1,0 +1,84 @@
+name: Citong Quality
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: citong-quality
+    # Matches the currently verified image-decoder limits and native PG/S3 tests.
+    # A Linux matrix requires its own runtime validation; this is not that claim.
+    runs-on: windows-2025
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: '1'
+      UV_LINK_MODE: copy
+    steps:
+      - name: Checkout complete history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+      - name: Set up pnpm
+        uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+        with:
+          package_json_file: frontend/package.json
+          run_install: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version-file: .python-version
+      - name: Set up uv
+        uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: '0.11.7'
+          enable-cache: false
+      - name: Install locked dependencies
+        run: |
+          pnpm --dir frontend install --frozen-lockfile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pnpm --dir packages/contracts install --frozen-lockfile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          uv sync --project backend --frozen --dev
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Start isolated native test dependencies
+        run: python infra/dev_services.py start --env test
+      - name: Verify authenticated test dependencies
+        run: >-
+          uv run --project backend --locked python scripts/quality/wait_native.py
+          --env-file .runtime/infra/test/backend-native.env
+          --output .quality-results/native-readiness.json
+      - name: Run all quality gates
+        run: |
+          $env:CITONG_TEST_ENV_FILE = Join-Path $env:GITHUB_WORKSPACE '.runtime/infra/test/backend-native.env'
+          $env:CITONG_STORAGE_TEST_ENV_FILE = $env:CITONG_TEST_ENV_FILE
+          $env:CITONG_TEST_FIXTURE_DIR = Join-Path $env:GITHUB_WORKSPACE 'test-data/images'
+          python scripts/quality/run_checks.py --timeout-seconds 900
+      - name: Stop owned native test processes
+        if: always()
+        run: python infra/dev_services.py stop --env test
+      - name: Retain diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: quality-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .quality-results/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
