@@ -1,0 +1,20 @@
+{
+  "name": "@citong/contracts",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.13.0",
+  "scripts": {
+    "generate": "node generate.mjs",
+    "check:generated": "node generate.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm check:generated && pnpm typecheck"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
