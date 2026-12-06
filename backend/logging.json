@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {"safe": {"()": "citong.infrastructure.tracing.SafeJSONFormatter"}},
+  "handlers": {"safe": {"class": "logging.StreamHandler", "formatter": "safe", "stream": "ext://sys.stderr"}},
+  "root": {"handlers": ["safe"], "level": "INFO"},
+  "loggers": {
+    "citong": {"handlers": [], "level": "INFO", "propagate": true},
+    "uvicorn": {"handlers": [], "level": "INFO", "propagate": true},
+    "uvicorn.error": {"handlers": [], "level": "INFO", "propagate": true},
+    "uvicorn.access": {"handlers": [], "level": "WARNING", "propagate": true},
+    "sqlalchemy.engine": {"handlers": [], "level": "WARNING", "propagate": true},
+    "botocore": {"handlers": [], "level": "WARNING", "propagate": true}
+  }
+}

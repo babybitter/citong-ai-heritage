@@ -1,0 +1,97 @@
+[project]
+name = "citong-backend"
+version = "0.1.0"
+description = "Citong heritage inspection API and durable worker"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi==0.165.0",
+  "uvicorn==0.55.0",
+  "pydantic-settings==2.16.3",
+  "psycopg[binary]==3.3.9",
+  "boto3==1.44.16",
+  "redis==8.2.0",
+  "sqlalchemy==2.0.58",
+  "alembic==1.20.1",
+  "argon2-cffi==25.1.0",
+  "pillow==13.0.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "httpx==0.29.0", "ruff==0.17.6"]
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/citong"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["database: requires an explicitly configured isolated PostgreSQL test database"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint.per-file-ignores]
+"src/citong/api/authentication.py" = ["BLE001"]
+"src/citong/api/tracing.py" = ["BLE001"]
+"src/citong/modules/identity/credential_admin.py" = ["BLE001"]
+"src/citong/modules/inspections/commands.py" = ["TRY004"]
+"src/citong/modules/jobs/service.py" = ["BLE001"]
+"src/citong/modules/sop/runtime.py" = ["BLE001"]
+"src/citong/modules/storage/image_worker.py" = ["BLE001"]
+"src/citong/worker/runner.py" = ["BLE001"]
+"tests/test_announcement_publication.py" = ["PLC0414"]
+"tests/test_api_contracts.py" = ["PLC0414"]
+"tests/test_asset_audit.py" = ["PLC0414"]
+"tests/test_asset_boundaries.py" = ["PLC0414"]
+"tests/test_asset_http.py" = ["PLC0414"]
+"tests/test_asset_operation_sql.py" = ["PLC0414"]
+"tests/test_audit.py" = ["PLC0414"]
+"tests/test_authorization.py" = ["PLC0414"]
+"tests/test_authorization_concurrency.py" = ["PLC0414"]
+"tests/test_business_administration.py" = ["PLC0414"]
+"tests/test_case_library.py" = ["PLC0414"]
+"tests/test_condition_http.py" = ["PLC0414"]
+"tests/test_extensions_off.py" = ["PLC0414"]
+"tests/test_followup_http.py" = ["PLC0414"]
+"tests/test_image_measurement.py" = ["PLC0414"]
+"tests/test_ingestion_http.py" = ["PLC0414"]
+"tests/test_inspection_boundaries.py" = ["PLC0414"]
+"tests/test_inspection_http.py" = ["PLC0414"]
+"tests/test_inspection_statistics.py" = ["PLC0414"]
+"tests/test_inspection_storage.py" = ["PLC0414"]
+"tests/test_inspection_tcp.py" = ["PLC0414"]
+"tests/test_jobs_durable.py" = ["PLC0414"]
+"tests/test_knowledge_assistance.py" = ["PLC0414"]
+"tests/test_knowledge_pipeline.py" = ["PLC0414"]
+"tests/test_manual_workflow_e2e.py" = ["PLC0414"]
+"tests/test_observation_boundaries.py" = ["PLC0414"]
+"tests/test_observation_http.py" = ["PLC0414"]
+"tests/test_personal_spatial.py" = ["PLC0414"]
+"tests/test_reports_http.py" = ["PLC0414"]
+"tests/test_review_annotations.py" = ["PLC0414"]
+"tests/test_review_http.py" = ["PLC0414"]
+"tests/test_review_workbench.py" = ["PLC0414"]
+"tests/test_risk_conclusions.py" = ["PLC0414"]
+"tests/test_signed_condition_timeline.py" = ["PLC0414"]
+"tests/test_sop_binding_races.py" = ["PLC0414"]
+"tests/test_sop_human_nodes.py" = ["PLC0414"]
+"tests/test_sop_knowledge_integration.py" = ["PLC0414"]
+"tests/test_sop_read_navigation.py" = ["PLC0414"]
+"tests/test_sop_rule_replay.py" = ["PLC0414"]
+"tests/test_sop_runtime.py" = ["PLC0414"]
+"tests/test_sop_templates.py" = ["PLC0414"]
+"tests/test_sop_validation_locations.py" = ["PLC0414"]
+"tests/test_spatial_survey.py" = ["PLC0414"]
+"tests/test_storage_authorization_command.py" = ["PLC0414"]
+"tests/test_storage_durable_boundaries.py" = ["PLC0414"]
+"tests/test_storage_http.py" = ["PLC0414"]
+"tests/test_storage_migrations.py" = ["PLC0414"]
+"tests/test_storage_tcp.py" = ["PLC0414"]
+"tests/test_storage_upload_service.py" = ["PLC0414"]
+"tests/test_supplement_requirements.py" = ["PLC0414"]
+"tests/test_video_extension.py" = ["PLC0414"]
+"tests/test_vision_workflow.py" = ["PLC0414"]
