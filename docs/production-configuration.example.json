@@ -1,0 +1,35 @@
+{
+  "api": {
+    "CITONG_APP_ENV": "production",
+    "CITONG_AUTH_ENABLED": true,
+    "CITONG_AUTH_SCHEMA": "citong",
+    "CITONG_AUTH_PUBLIC_ORIGIN": "https://heritage.example.org",
+    "CITONG_AUTH_SECURE_COOKIE": true,
+    "CITONG_VIDEO_EXTENSION_ENABLED": false,
+    "CITONG_VISION_RESEARCH_ENABLED": false
+  },
+  "injected_secrets": [
+    "CITONG_DATABASE_URL",
+    "CITONG_REDIS_URL",
+    "CITONG_S3_ACCESS_KEY",
+    "CITONG_S3_SECRET_KEY",
+    "CITONG_AUTH_CSRF_KEY",
+    "CITONG_AUTH_RATE_KEY"
+  ],
+  "site_configuration": [
+    "CITONG_S3_ENDPOINT",
+    "CITONG_S3_BUCKET",
+    "TLS 证书绑定",
+    "权威下载适配器和现场用途"
+  ],
+  "frontend_build": {
+    "VITE_CITONG_VIDEO_ENABLED": "false",
+    "VITE_CITONG_ASR_ENABLED": "false",
+    "VITE_CITONG_SPATIAL_ENABLED": "false"
+  },
+  "commands": {
+    "api": "python -m citong.api",
+    "worker": "python -m citong.worker --loop",
+    "preflight": "python infra/preflight.py --env-file <private-env> --require-production"
+  }
+}
