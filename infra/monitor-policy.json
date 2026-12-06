@@ -1,0 +1,14 @@
+{
+  "http_error": {"direction":"above","limit":0,"owner":"OPS"},
+  "http_ms": {"direction":"above","limit":2000,"owner":"OPS"},
+  "database_unavailable": {"direction":"above","limit":0,"owner":"OPS"},
+  "queue_unavailable": {"direction":"above","limit":0,"owner":"OPS"},
+  "storage_unavailable": {"direction":"above","limit":0,"owner":"OPS"},
+  "business_probe_unavailable": {"direction":"above","limit":0,"owner":"OPS"},
+  "oldest_ready_seconds": {"direction":"above","limit":120,"owner":"OPS"},
+  "expired_worker_leases": {"direction":"above","limit":0,"owner":"BE"},
+  "failed_visual_jobs_1h": {"direction":"above","limit":0,"owner":"AI"},
+  "overdue_human_steps": {"direction":"above","limit":0,"owner":"PM"},
+  "storage_free_bytes": {"direction":"below","limit":1073741824,"owner":"OPS"},
+  "storage_volume_probe_unavailable": {"direction":"above","limit":0,"owner":"OPS"}
+}
