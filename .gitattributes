@@ -1,0 +1,8 @@
+backend/** -text
+frontend/** -text
+packages/** -text
+infra/** -text
+docs/** -text
+CONTRIBUTING.md -text
+README.md -text
+ruff.toml -text

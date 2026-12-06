@@ -1,15 +1,42 @@
-# Secrets & environment variables
 .env
 *.key
 *.pem
 
-# Python / OS artifacts
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Personal / raw privacy exports
 *.xlsx
 *签名*
+
+node_modules/
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.runtime/
+.env.*
+!.env.example
+/analysis/
+/legacy/
+/third_party/
+/test-data/
+/scripts/
+/.github/
+/tmp/
+/.quality-results/
+
+/docs/reconstruction-plan/
+/docs/deliverables/
+/docs/design/
+/docs/testing/
+
+/backend/tests/
+/frontend/tests/
+/frontend/src/dev/
+/frontend/component-lab.html
+/packages/contracts/tests/
+/ed878905-5433-4f63-967b-1dedb5a2fea5.mp4
