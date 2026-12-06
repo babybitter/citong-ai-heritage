@@ -1,0 +1,52 @@
+{
+  "source": "built-in generated calibration fixtures",
+  "source_sha256": "49f3a4936a5b6de7a7599f42bd08e918d12e4c26d0d5f4f9cb24472c543434e7",
+  "scope": "known generated fixtures; internal provenance only, no visible label changes",
+  "fixtures": [
+    {
+      "id": "inspection-test-01",
+      "file_sha256": "902151aeb9742a536786a0c24fa9b088e4c430d126ce38b8d4046aaac4579f65",
+      "source_kind": "generated_fixture",
+      "source_reference": "docs/testing/image-fixtures-v1/records/inspection-test-01.json#sha256=226f01fa81acb44efce804e84cba4b83c1ff3443befd5b8c0d8e5653121e73d4",
+      "captured_at": null,
+      "capture_time_source": "unknown",
+      "time_certainty": "unknown"
+    },
+    {
+      "id": "inspection-test-02",
+      "file_sha256": "092adf236dc5fe3f182c3f808e3451e3189bc154ac2c705ab6958069f3f380b2",
+      "source_kind": "generated_fixture",
+      "source_reference": "docs/testing/image-fixtures-v1/records/inspection-test-02.json#sha256=4ff35e75a396906200c1947956cbd800bb11c35eec9c75fe89c7bb581c2bf706",
+      "captured_at": null,
+      "capture_time_source": "unknown",
+      "time_certainty": "unknown"
+    },
+    {
+      "id": "inspection-test-03",
+      "file_sha256": "dccebeabcf7b71544ca871cbd3cf59ea99c5d5ea2d00701952e96019c25e0825",
+      "source_kind": "generated_fixture",
+      "source_reference": "docs/testing/image-fixtures-v1/records/inspection-test-03.json#sha256=3e398c518906df753d606ced18aa70cab138443d9f2318475b6834f73b2d8d43",
+      "captured_at": null,
+      "capture_time_source": "unknown",
+      "time_certainty": "unknown"
+    },
+    {
+      "id": "inspection-test-04",
+      "file_sha256": "a20b4c363096b67c6718698f36b55bb5990359aa50831a00845e09801d22c6c9",
+      "source_kind": "generated_fixture",
+      "source_reference": "docs/testing/image-fixtures-v1/records/inspection-test-04.json#sha256=3ee28b9ee8376733acfdac18cd55fcb5c7cf56bc4842cd63964daf16483e9015",
+      "captured_at": null,
+      "capture_time_source": "unknown",
+      "time_certainty": "unknown"
+    },
+    {
+      "id": "inspection-test-05",
+      "file_sha256": "4736d60a7cb3ba0caed6e4c625f97bed21ac86ec028d10457f5cf2f5b63fe86e",
+      "source_kind": "generated_fixture",
+      "source_reference": "docs/testing/image-fixtures-v1/records/inspection-test-05.json#sha256=e96a1587674c8947b4102e3b9d6c20466a02dc10aedc3d8065fc5504b9fbbbdd",
+      "captured_at": null,
+      "capture_time_source": "unknown",
+      "time_certainty": "unknown"
+    }
+  ]
+}
