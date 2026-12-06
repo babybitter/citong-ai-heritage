@@ -1,0 +1,35 @@
+{
+  "name": "@citong/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.13.0",
+  "type": "module",
+  "scripts": {
+    "contracts:generate": "node scripts/generate-contract-runtime.mjs",
+    "contracts:check": "node scripts/generate-contract-runtime.mjs --check",
+    "components:check": "node scripts/check-components.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "pnpm contracts:check && vue-tsc --noEmit",
+    "format:check": "prettier --check src scripts index.html package.json tsconfig.json vite.config.ts .prettierrc.json pnpm-workspace.yaml",
+    "format": "prettier --write src scripts index.html package.json tsconfig.json vite.config.ts .prettierrc.json pnpm-workspace.yaml",
+    "build": "pnpm typecheck && pnpm components:check && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@lucide/vue": "1.85.0",
+    "element-plus": "2.14.9",
+    "vue": "3.5.46",
+    "vue-router": "4.6.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vue-tsc": "3.3.14"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

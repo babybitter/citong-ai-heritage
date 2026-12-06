@@ -1,0 +1,98 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ct-text);
+  background: var(--ct-background);
+  font:
+    16px/1.6 system-ui,
+    -apple-system,
+    'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+  min-height: 44px;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled,
+select:disabled {
+  cursor: wait;
+}
+button {
+  border: 1px solid var(--ct-muted);
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--ct-text);
+  background: var(--ct-surface);
+}
+button:not(:disabled):hover {
+  filter: brightness(0.97);
+}
+a {
+  color: var(--ct-brand);
+}
+h1 {
+  font-size: 24px;
+  line-height: 1.45;
+}
+:focus-visible {
+  outline: 3px solid var(--ct-brand);
+  outline-offset: 3px;
+}
+.ct-standalone {
+  width: min(640px, calc(100% - 32px));
+  margin: max(8vh, 24px) auto;
+  padding: 32px;
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.ct-standalone p {
+  color: var(--ct-muted);
+}
+.ct-primary-button,
+.ct-primary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--ct-brand);
+  border-radius: 8px;
+  color: white;
+  background: var(--ct-brand);
+  text-decoration: none;
+}
+.ct-button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.el-button {
+  min-height: 44px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+@media (max-width: 520px) {
+  .ct-standalone {
+    padding: 24px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
