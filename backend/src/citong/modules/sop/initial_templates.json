@@ -1,0 +1,535 @@
+[
+  {
+    "family": "routine_inspection",
+    "name": "常规点位巡检",
+    "applicable_scope": "已分派的常规预防性巡检，核对点位、三类影像与可见范围。",
+    "professional_scope": "heritage_surface",
+    "source_basis": [
+      "砖石古建日常巡检协作场景、原型流程与领域状态契约",
+      "观测快照、专家签认及跟踪任务接口；适用性待文保专家审阅"
+    ],
+    "start": "visit",
+    "steps": [
+      {
+        "id": "visit",
+        "title": "核对点位和可达性",
+        "kind": "work",
+        "owner": "inspector",
+        "required_evidence": [
+          "task",
+          "limitation"
+        ],
+        "completion": "按任务核对点位及可到达范围，记录未覆盖部位。",
+        "deadline_hours": 24,
+        "exception": "无法到达时记录原因，由负责人另行安排。",
+        "edges": [
+          {
+            "target": "blocked",
+            "when": {
+              "fact": "access",
+              "op": "eq",
+              "value": "unreachable"
+            }
+          },
+          {
+            "target": "collect",
+            "when": null
+          }
+        ],
+        "outcome": null,
+        "resume_at": null
+      },
+      {
+        "id": "collect",
+        "title": "记录人工观察和影像",
+        "kind": "work",
+        "owner": "inspector",
+        "required_evidence": [
+          "observation",
+          "image_snapshot"
+        ],
+        "completion": "保存观察、限制和确认接收的全景、环境、细部影像。",
+        "deadline_hours": 24,
+        "exception": "缺项保留并安排补充。",
+        "edges": [
+          {
+            "target": "check",
+            "when": null
+          }
+        ],
+        "outcome": null,
+        "resume_at": null
+      },
+      {
+        "id": "check",
+        "title": "核对采集材料是否齐备",
+        "kind": "check",
+        "owner": "system",
+        "required_evidence": [
+          "image_snapshot",
+          "observation"
+        ],
+        "completion": "检查证据快照与点位引用。",
+        "deadline_hours": 24,
+        "exception": "缺少引用时结束本次提交并退回。",
+        "edges": [
+          {
+            "target": "returned",
+            "when": {
+              "fact": "evidence",
+              "op": "eq",
+              "value": "missing"
+            }
+          },
+          {
+            "target": "review",
+            "when": null
+          }
+        ],
+        "outcome": null,
+        "resume_at": null
+      },
+      {
+        "id": "review",
+        "title": "独立核对观察依据",
+        "kind": "expert_review",
+        "owner": "expert",
+        "required_evidence": [
+          "review_decision",
+          "image_snapshot"
+        ],
+        "completion": "获指派专家记录结论、理由、来源版本和身份。",
+        "deadline_hours": 24,
+        "exception": "证据不足退回，需要升级时交负责人安排。",
+        "edges": [
+          {
+            "target": "returned",
+            "when": {
+              "fact": "decision",
+              "op": "eq",
+              "value": "supplement"
+            }
+          },
+          {
+            "target": "escalated",
+            "when": {
+              "fact": "decision",
+              "op": "eq",
+              "value": "escalate"
+            }
+          },
+          {
+            "target": "finished",
+            "when": null
+          }
+        ],
+        "outcome": null,
+        "resume_at": null
+      },
+      {
+        "id": "blocked",
+        "title": "登记不可达部位",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "limitation",
+          "task"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "blocked",
+        "resume_at": "visit"
+      },
+      {
+        "id": "returned",
+        "title": "退回补充采集",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "limitation"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "returned",
+        "resume_at": "collect"
+      },
+      {
+        "id": "escalated",
+        "title": "移交专业评估",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "review_decision",
+          "escalation"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "escalated",
+        "resume_at": null
+      },
+      {
+        "id": "finished",
+        "title": "归档巡检",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "review_decision"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "finished",
+        "resume_at": null
+      }
+    ]
+  },
+  {
+    "family": "evidence_review",
+    "name": "指定角度补证与复核",
+    "applicable_scope": "专家已列明缺项、拍摄角度和观察限制，需要在同一点位补充材料。",
+    "professional_scope": "heritage_surface",
+    "source_basis": [
+      "砖石古建日常巡检协作场景、原型流程与领域状态契约",
+      "观测快照、专家签认及跟踪任务接口；适用性待文保专家审阅"
+    ],
+    "start": "arrange",
+    "steps": [
+      {
+        "id": "arrange",
+        "title": "核对补证需求与到达条件",
+        "kind": "work",
+        "owner": "inspector",
+        "required_evidence": [
+          "supplement_request",
+          "task"
+        ],
+        "completion": "对照补证要求、点位和先前版本，记录可达性。",
+        "deadline_hours": 24,
+        "exception": "暂时无法到场时向项目负责人交接。",
+        "edges": [
+          {
+            "target": "blocked",
+            "when": {
+              "fact": "access",
+              "op": "eq",
+              "value": "unreachable"
+            }
+          },
+          {
+            "target": "reshoot",
+            "when": null
+          }
+        ],
+        "outcome": null,
+        "resume_at": null
+      },
+      {
+        "id": "reshoot",
+        "title": "保留原图并提交补拍",
+        "kind": "work",
+        "owner": "inspector",
+        "required_evidence": [
+          "image_snapshot",
+          "observation",
+          "supplement_request"
+        ],
+        "completion": "补拍指定部位，形成新的证据快照，说明仍存限制。",
+        "deadline_hours": 24,
+        "exception": "缺少指定视角时返回补拍安排。",
+        "edges": [
+          {
+            "target": "returned",
+            "when": {
+              "fact": "evidence",
+              "op": "eq",
+              "value": "missing"
+            }
+          },
+          {
+            "target": "review",
+            "when": null
+          }
+        ],
+        "outcome": null,
+        "resume_at": null
+      },
+      {
+        "id": "review",
+        "title": "审阅前后证据",
+        "kind": "expert_review",
+        "owner": "expert",
+        "required_evidence": [
+          "review_decision",
+          "image_snapshot"
+        ],
+        "completion": "比较精确版本，决定是否仍需补证并说明原因。",
+        "deadline_hours": 24,
+        "exception": "有争议时保留原意见并移交独立专家。",
+        "edges": [
+          {
+            "target": "returned",
+            "when": {
+              "fact": "decision",
+              "op": "eq",
+              "value": "supplement"
+            }
+          },
+          {
+            "target": "escalated",
+            "when": {
+              "fact": "decision",
+              "op": "eq",
+              "value": "escalate"
+            }
+          },
+          {
+            "target": "finished",
+            "when": null
+          }
+        ],
+        "outcome": null,
+        "resume_at": null
+      },
+      {
+        "id": "blocked",
+        "title": "登记现场无法补拍",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "task",
+          "limitation"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "blocked",
+        "resume_at": "arrange"
+      },
+      {
+        "id": "returned",
+        "title": "交回指定缺项",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "supplement_request"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "returned",
+        "resume_at": "reshoot"
+      },
+      {
+        "id": "escalated",
+        "title": "安排独立会审",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "review_decision",
+          "escalation"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "escalated",
+        "resume_at": null
+      },
+      {
+        "id": "finished",
+        "title": "登记审核结果",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "review_decision"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "finished",
+        "resume_at": null
+      }
+    ]
+  },
+  {
+    "family": "repeat_followup",
+    "name": "持续事项复拍与升级",
+    "applicable_scope": "已登记的持续事项，按固定点位、历史照片和复拍要求恢复对照。",
+    "professional_scope": "heritage_surface",
+    "source_basis": [
+      "砖石古建日常巡检协作场景、原型流程与领域状态契约",
+      "观测快照、专家签认及跟踪任务接口；适用性待文保专家审阅"
+    ],
+    "start": "repeat",
+    "steps": [
+      {
+        "id": "repeat",
+        "title": "固定点位对照复拍",
+        "kind": "work",
+        "owner": "inspector",
+        "required_evidence": [
+          "task",
+          "followup_feedback",
+          "image_snapshot"
+        ],
+        "completion": "记录点位、观测日期、历史基线及新影像，注明不可比条件。",
+        "deadline_hours": 24,
+        "exception": "地点不可达时保留跟踪任务及原因。",
+        "edges": [
+          {
+            "target": "blocked",
+            "when": {
+              "fact": "access",
+              "op": "eq",
+              "value": "unreachable"
+            }
+          },
+          {
+            "target": "feedback",
+            "when": null
+          }
+        ],
+        "outcome": null,
+        "resume_at": null
+      },
+      {
+        "id": "feedback",
+        "title": "核对反馈和版本",
+        "kind": "check",
+        "owner": "system",
+        "required_evidence": [
+          "followup_feedback",
+          "image_snapshot"
+        ],
+        "completion": "确认旧新证据引用和反馈记录均存在。",
+        "deadline_hours": 24,
+        "exception": "缺反馈时退回，保留原任务。",
+        "edges": [
+          {
+            "target": "returned",
+            "when": {
+              "fact": "feedback",
+              "op": "eq",
+              "value": "missing"
+            }
+          },
+          {
+            "target": "review",
+            "when": null
+          }
+        ],
+        "outcome": null,
+        "resume_at": null
+      },
+      {
+        "id": "review",
+        "title": "判断变化与处置范围",
+        "kind": "expert_review",
+        "owner": "expert",
+        "required_evidence": [
+          "review_decision",
+          "followup_feedback"
+        ],
+        "completion": "专家核对变化、限制和理由，明确是否申请升级。",
+        "deadline_hours": 24,
+        "exception": "持续变化或无法解释时登记升级，不自动发布施工方案。",
+        "edges": [
+          {
+            "target": "escalated",
+            "when": {
+              "fact": "decision",
+              "op": "eq",
+              "value": "escalate"
+            }
+          },
+          {
+            "target": "returned",
+            "when": {
+              "fact": "decision",
+              "op": "eq",
+              "value": "supplement"
+            }
+          },
+          {
+            "target": "finished",
+            "when": null
+          }
+        ],
+        "outcome": null,
+        "resume_at": null
+      },
+      {
+        "id": "blocked",
+        "title": "登记复拍受阻",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "limitation"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "blocked",
+        "resume_at": "repeat"
+      },
+      {
+        "id": "returned",
+        "title": "补充复拍反馈",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "followup_feedback"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "returned",
+        "resume_at": "repeat"
+      },
+      {
+        "id": "escalated",
+        "title": "移交进一步专业评估",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "escalation",
+          "review_decision"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "escalated",
+        "resume_at": null
+      },
+      {
+        "id": "finished",
+        "title": "登记跟踪意见",
+        "kind": "end",
+        "owner": "manager",
+        "required_evidence": [
+          "review_decision",
+          "followup_feedback"
+        ],
+        "completion": "核对记录编号、处置责任、时间和后续安排后登记。",
+        "deadline_hours": 24,
+        "exception": "依据不完整时保留受阻状态并联系负责人。",
+        "edges": [],
+        "outcome": "finished",
+        "resume_at": null
+      }
+    ]
+  }
+]

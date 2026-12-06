@@ -1,0 +1,35 @@
+{
+  "version": "crack-ch-linear-wide-gray-v1",
+  "weight_sha256": "70a8462efcd0104b61b98189d6b3a05e728d40647a2b6d526d5f4bf7b19af724",
+  "feature_version": "masonry-gray-darkline-96-v1",
+  "feature_code_at_evaluation": "56b597e1da5cdbf60fdc87dc2fd532945e1377e3e6ebd98660b21c3f3435905c",
+  "data_sha256": "0951e01cbd4973aa2f12dbdfd38029ea8a6ed4b93f8d91d8ce35887268d41325",
+  "evaluation_sha256": "f77fc4263e594426f5f012cf1baedecc54456cf0136c8d17d3f8819b4c510775",
+  "configuration": "96px-gray-blackhat-gradients; L2 logistic regression C=1; liblinear; seed=20261205; display gray band [0.20,0.80)",
+  "thresholds": [
+    0.2,
+    0.8
+  ],
+  "confusion_at_half": {
+    "Positive": {
+      "Positive": 4,
+      "Negative": 4
+    },
+    "Negative": {
+      "Positive": 14,
+      "Negative": 2
+    }
+  },
+  "metrics": {
+    "accuracy": 0.25,
+    "positive_recall": 0.5,
+    "positive_precision": 0.2222222222222222,
+    "local_field": null
+  },
+  "scope": "外部CRACK-CH石砌体图像级研究候选，排除试点现场诊断和风险分级。",
+  "configuration_sha256": "d41a50a8b2c35e034bd4edcd9cead5855cc974904208fcc1e60778f6ac6c4032",
+  "labels": [
+    "Negative",
+    "Positive"
+  ]
+}
